@@ -1,0 +1,21 @@
+-- Crear la base de datos
+CREATE DATABASE PersonasDB;
+GO
+
+USE PersonasDB;
+GO
+
+-- Crear la tabla Personas
+CREATE TABLE Personas (
+    Id       INT          IDENTITY(1,1) PRIMARY KEY,
+    Nombre   NVARCHAR(100) NOT NULL,
+    Telefono NVARCHAR(20)  NOT NULL
+);
+GO
+
+-- Datos de prueba (opcional)
+INSERT INTO Personas (Nombre, Telefono) VALUES
+    ('Ana García',    '8888-1111'),
+    ('Luis Vargas',   '7777-2222'),
+    ('María Solano',  '6666-3333');
+GO
