@@ -11,7 +11,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 
-var allowedOrigins = builder.Configuration["AllowedOrigins"] ?? "http://localhost:4200";
+var allowedOrigins = builder.Configuration["AllowedOrigins"] ?? "https://localhost:7200";
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AngularPolicy", policy =>
@@ -31,7 +31,7 @@ app.UseCors("AngularPolicy");
 // Middleware de API Key (antes de los controllers)
 app.UseMiddleware<ApiKeyMiddleware>();
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 

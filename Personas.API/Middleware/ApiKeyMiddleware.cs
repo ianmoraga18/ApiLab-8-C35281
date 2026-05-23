@@ -11,10 +11,10 @@ namespace Personas.API.Middleware
         private readonly RequestDelegate _next;
         private readonly IConfiguration _config;
 
-        public ApiKeyMiddleware(RequestDelegate next)
+        public ApiKeyMiddleware(RequestDelegate next, IConfiguration config)
         {
             _next = next;
-            _config = _config;
+            _config = config;
         }
         public async Task InvokeAsync(HttpContext context)
         {
